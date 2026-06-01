@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Checkouts — UniLibrary Admin{% endblock %}
+{% block content %}
+<h2>Checkout Records</h2>
+<div class="filter-bar">
+  <a href="{{ url_for('admin.checkouts') }}" class="btn {% if filter_by == 'all' %}btn-primary{% else %}btn-secondary{% endif %}">All</a>
+  <a href="{{ url_for('admin.checkouts', filter='active') }}" class="btn {% if filter_by == 'active' %}btn-primary{% else %}btn-secondary{% endif %}">Active</a>
+  <a href="{{ url_for('admin.checkouts', filter='overdue') }}" class="btn {% if filter_by == 'overdue' %}btn-danger{% else %}btn-secondary{% endif %}">Overdue</a>
+</div>
+
+{% if checkouts %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Borrower</th>
+        <th>Email</th>
+        <th>Book</th>
+        <th>Checkout Date</th>
+        <th>Due Date</th>
+        <th>Returned</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in checkouts %}
+        {% set is_overdue = c.return_date is none and c.due_date < now %}
+        <tr class="{% if is_overdue %}overdue-row{% endif %}">
+          <td>{{ c.user.name }}</td>
+          <td>{{ c.user.email }}</td>
+          <td>{{ c.book.title }}</td>
+          <td>{{ c.checkout_date.strftime('%b %d, %Y') }}</td>
+          <td>{{ c.due_date.strftime('%b %d, %Y') }}</td>
+          <td>{{ c.return_date.strftime('%b %d, %Y') if c.return_date else '—' }}</td>
+          <td>
+            {% if c.return_date %}
+              <span class="badge badge-success">Returned</span>
+            {% elif is_overdue %}
+              <span class="badge badge-danger">OVERDUE</span>
+            {% else %}
+              <span class="badge badge-warning">Active</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No checkout records found.</p>
+{% endif %}
+{% endblock %}

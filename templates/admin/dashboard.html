@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — UniLibrary{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>{{ total_books }}</h3>
+    <p>Total Books</p>
+  </div>
+  <div class="stat-card">
+    <h3>{{ available_books }}</h3>
+    <p>Available</p>
+  </div>
+  <div class="stat-card">
+    <h3>{{ active_checkouts }}</h3>
+    <p>Active Checkouts</p>
+  </div>
+  <div class="stat-card {% if overdue > 0 %}stat-danger{% endif %}">
+    <h3>{{ overdue }}</h3>
+    <p>Overdue</p>
+  </div>
+  <div class="stat-card">
+    <h3>{{ total_users }}</h3>
+    <p>Users</p>
+  </div>
+</div>
+
+<div class="admin-actions">
+  <a href="{{ url_for('admin.add_book') }}" class="btn btn-primary">+ Add Book</a>
+  <a href="{{ url_for('admin.checkouts') }}" class="btn btn-secondary">View All Checkouts</a>
+  <a href="{{ url_for('admin.checkouts', filter='overdue') }}" class="btn btn-danger">View Overdue</a>
+</div>
+
+<h3>All Books</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>ISBN</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for book in books_list %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>
+          <span class="badge {% if book.is_available %}badge-success{% else %}badge-danger{% endif %}">
+            {% if book.is_available %}Available{% else %}Checked Out{% endif %}
+          </span>
+        </td>
+        <td>
+          <a href="{{ url_for('admin.edit_book', book_id=book.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+          <form method="POST" action="{{ url_for('admin.delete_book', book_id=book.id) }}" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this book?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

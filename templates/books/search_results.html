@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Search Results — UniLibrary{% endblock %}
+{% block content %}
+<h2>Search Results</h2>
+<form action="{{ url_for('books.search') }}" method="GET" class="search-form inline-search">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search..." class="search-input"/>
+  <select name="filter" class="search-filter">
+    <option value="all" {% if filter_by == 'all' %}selected{% endif %}>All Fields</option>
+    <option value="title" {% if filter_by == 'title' %}selected{% endif %}>Title</option>
+    <option value="author" {% if filter_by == 'author' %}selected{% endif %}>Author</option>
+    <option value="isbn" {% if filter_by == 'isbn' %}selected{% endif %}>ISBN</option>
+  </select>
+  <button type="submit" class="btn btn-secondary">Search</button>
+</form>
+
+{% if query and not books %}
+  <p class="no-results">No books found for "{{ query }}".</p>
+{% elif books %}
+  <p class="result-count">{{ books|length }} result(s) for "{{ query }}"</p>
+  <div class="book-grid">
+    {% for book in books %}
+      <div class="book-card">
+        <h3><a href="{{ url_for('books.detail', book_id=book.id) }}">{{ book.title }}</a></h3>
+        <p class="book-author">by {{ book.author }}</p>
+        <p class="book-isbn">ISBN: {{ book.isbn }}</p>
+        <span class="badge {% if book.is_available %}badge-success{% else %}badge-danger{% endif %}">
+          {% if book.is_available %}Available{% else %}Checked Out{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

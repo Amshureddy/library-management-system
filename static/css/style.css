@@ -1,0 +1,163 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== Navbar ===== */
+.navbar {
+  background: #1e3a5f;
+  color: #fff;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.nav-brand { color: #fff; font-size: 1.4rem; font-weight: 700; }
+.nav-brand:hover { text-decoration: none; color: #93c5fd; }
+.nav-links a { color: #cbd5e1; margin-left: 1.5rem; font-size: 0.95rem; }
+.nav-links a:hover { color: #fff; text-decoration: none; }
+
+/* ===== Container ===== */
+.container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+/* ===== Alerts ===== */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+.alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.alert-danger  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.alert-info    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: opacity 0.15s;
+  text-align: center;
+}
+.btn:hover { opacity: 0.85; text-decoration: none; }
+.btn-primary  { background: #2563eb; color: #fff; }
+.btn-secondary{ background: #64748b; color: #fff; }
+.btn-danger   { background: #dc2626; color: #fff; }
+.btn-disabled { background: #94a3b8; color: #fff; cursor: not-allowed; }
+.btn-sm { padding: 0.3rem 0.75rem; font-size: 0.85rem; }
+
+/* ===== Hero / Search ===== */
+.hero { text-align: center; padding: 3rem 1rem; }
+.hero h1 { font-size: 2.5rem; color: #1e3a5f; margin-bottom: 0.5rem; }
+.hero p { color: #64748b; margin-bottom: 1.5rem; font-size: 1.1rem; }
+.search-form { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 280px; max-width: 500px;
+  padding: 0.6rem 1rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;
+}
+.search-filter {
+  padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;
+  background: #fff;
+}
+.inline-search { margin-bottom: 1.5rem; justify-content: flex-start; }
+
+/* ===== Book Grid ===== */
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.book-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  transition: box-shadow 0.2s;
+}
+.book-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.book-card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+.book-author { color: #64748b; font-size: 0.9rem; }
+.book-isbn   { color: #94a3b8; font-size: 0.8rem; margin-bottom: 0.5rem; }
+
+/* ===== Book Detail ===== */
+.book-detail { background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0; max-width: 700px; }
+.book-detail h2 { font-size: 1.8rem; margin: 0.5rem 0; }
+.book-description { margin-top: 1.25rem; }
+.book-description h3 { margin-bottom: 0.5rem; }
+.back-link { color: #64748b; font-size: 0.9rem; }
+.availability { margin: 0.75rem 0; }
+
+/* ===== Badges ===== */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-danger  { background: #fee2e2; color: #991b1b; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+
+/* ===== Forms ===== */
+.form-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.form-card h2 { margin-bottom: 1.25rem; color: #1e3a5f; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 0.3rem; font-size: 0.9rem; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.form-group input:focus,
+.form-group textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.form-footer { margin-top: 1rem; font-size: 0.9rem; text-align: center; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 1.25rem 0; }
+h3 small { font-weight: 400; font-size: 0.8rem; color: #64748b; }
+
+/* ===== Tables ===== */
+.table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.table th, .table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+.table th { background: #f1f5f9; font-weight: 600; color: #475569; }
+.table tbody tr:hover { background: #f8fafc; }
+.overdue-row { background: #fff1f2 !important; }
+.overdue-row td { color: #991b1b; }
+
+/* ===== Admin Dashboard ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.stat-card h3 { font-size: 2rem; color: #1e3a5f; }
+.stat-card p { color: #64748b; font-size: 0.85rem; }
+.stat-danger { border-color: #fca5a5; }
+.stat-danger h3 { color: #dc2626; }
+.admin-actions { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+
+/* ===== Filter bar ===== */
+.filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+
+/* ===== Result count / no results ===== */
+.result-count { color: #64748b; margin-bottom: 0.75rem; font-size: 0.9rem; }
+.no-results { color: #64748b; margin-top: 1rem; }

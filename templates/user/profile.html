@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Profile — UniLibrary{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h2>My Profile</h2>
+  <p><strong>Role:</strong> {{ current_user.role }}</p>
+  <form method="POST" action="{{ url_for('auth.profile') }}">
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" value="{{ current_user.name }}" required/>
+    </div>
+    <hr/>
+    <h3>Change Password <small>(leave blank to keep current)</small></h3>
+    <div class="form-group">
+      <label for="current_password">Current Password</label>
+      <input type="password" id="current_password" name="current_password" autocomplete="current-password"/>
+    </div>
+    <div class="form-group">
+      <label for="new_password">New Password</label>
+      <input type="password" id="new_password" name="new_password" minlength="6" autocomplete="new-password"/>
+    </div>
+    <div class="form-group">
+      <label for="confirm_new_password">Confirm New Password</label>
+      <input type="password" id="confirm_new_password" name="confirm_new_password" autocomplete="new-password"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

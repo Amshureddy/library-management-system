@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}My Books — UniLibrary{% endblock %}
+{% block content %}
+<h2>My Books</h2>
+
+<h3>Currently Borrowed</h3>
+{% if active %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Checkout Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in active %}
+        {% set overdue = c.due_date < now %}
+        <tr class="{% if overdue %}overdue-row{% endif %}">
+          <td><a href="{{ url_for('books.detail', book_id=c.book.id) }}">{{ c.book.title }}</a></td>
+          <td>{{ c.book.author }}</td>
+          <td>{{ c.checkout_date.strftime('%b %d, %Y') }}</td>
+          <td>{{ c.due_date.strftime('%b %d, %Y') }}</td>
+          <td>
+            {% if overdue %}
+              <span class="badge badge-danger">OVERDUE</span>
+            {% elif (c.due_date - now).days <= 3 %}
+              <span class="badge badge-warning">Due Soon</span>
+            {% else %}
+              <span class="badge badge-success">On Time</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="POST" action="{{ url_for('borrowing.return_book', checkout_id=c.id) }}">
+              <button type="submit" class="btn btn-sm btn-secondary">Return</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>You have no books currently checked out.</p>
+{% endif %}
+
+<h3>Borrowing History</h3>
+{% if history %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Checkout Date</th>
+        <th>Returned Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in history %}
+        <tr>
+          <td>{{ c.book.title }}</td>
+          <td>{{ c.book.author }}</td>
+          <td>{{ c.checkout_date.strftime('%b %d, %Y') }}</td>
+          <td>{{ c.return_date.strftime('%b %d, %Y') }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No borrowing history yet.</p>
+{% endif %}
+{% endblock %}
